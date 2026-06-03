@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --teal: #007b6e;
+  --teal-dark: #005a50;
+  --teal-light: #00a896;
+  --navy: #0d2b3e;
+  --gold: #e8a020;
+  --red: #c0392b;
+  --rat: #8b4513;
+  --mosquito: #1976d2;
+  --success: #2e7d32;
+  --bg: #f2f5f4;
+  --border: #d0dddb8;
+  --text: #1a2e28;
+  --muted: #5a7068;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Syne', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-brand-border rounded-card shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-btn font-semibold text-sm transition;
+  }
+  .btn-primary {
+    @apply btn bg-teal text-white hover:bg-teal-dark;
+  }
+  .btn-ghost {
+    @apply btn bg-white border border-brand-border text-brand-text hover:bg-brand-bg;
+  }
+  .btn-danger {
+    @apply btn bg-brand-red text-white hover:opacity-90;
+  }
+  .input {
+    @apply w-full px-3 py-2 rounded-input border border-brand-border bg-white text-brand-text placeholder:text-brand-muted focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wider text-brand-muted mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-open {
+    background: #fff3e0;
+    color: #e65100;
+  }
+  .badge-active {
+    background: #e8f5e9;
+    color: #2e7d32;
+  }
+  .badge-urgent {
+    background: #ffebee;
+    color: #c0392b;
+  }
+  .badge-closed {
+    background: #f5f5f5;
+    color: #757575;
+  }
+}
+
+/* Leaflet marker fix when bundled */
+.leaflet-container {
+  font-family: inherit;
+}
