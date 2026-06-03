@@ -8,7 +8,7 @@ export function useRealtimeCases(
 ) {
   useEffect(() => {
     const channel = supabase
-      .channel('cases-realtime')
+      .channel(`cases-realtime-${Math.random().toString(36).slice(2, 10)}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'cases' },
