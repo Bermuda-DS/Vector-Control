@@ -6,6 +6,7 @@ const TITLES: Record<string, string> = {
   '/map': 'Live Pest Map',
   '/cases': 'Case Management',
   '/analytics': 'Analytics & Reporting',
+  '/reports': 'Reporting',
   '/inspectors': 'Inspector Workload'
 }
 

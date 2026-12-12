@@ -34,7 +34,6 @@ type Tab = 'week' | 'month' | 'year'
 export default function Analytics() {
   const { cases } = useCases()
   const [inventory, setInventory] = useState<InventoryItem[]>([])
-  const [activeLayer, setActiveLayer] = useState<Layer>('both')
 
   // case_updates fetched once on mount — used by sections A, B, C
   const [updates, setUpdates] = useState<CaseUpdate[]>([])
@@ -66,6 +65,24 @@ export default function Analytics() {
     })()
   }, [])
 
+  return (
+    <div className="space-y-6">
+      <AnalyticsHeader cases={cases} />
+      <AnalyticsDashboard cases={cases} updates={updates} inventory={inventory} />
+    </div>
+  )
+}
+
+export function AnalyticsDashboard({
+  cases,
+  updates,
+  inventory
+}: {
+  cases: Case[]
+  updates: CaseUpdate[]
+  inventory: InventoryItem[]
+}) {
+  const [activeLayer, setActiveLayer] = useState<Layer>('both')
   const responseStats = useMemo(() => {
     const closed = cases.filter((c) => c.status === 'closed' && c.closed_at)
     const buckets = { sameDay: 0, in24: 0, in48: 0, over48: 0 }
@@ -84,8 +101,6 @@ export default function Analytics() {
 
   return (
     <div className="space-y-6">
-      <AnalyticsHeader cases={cases} />
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <TrendChart cases={cases} />
         <DistrictTable cases={cases} />
@@ -384,7 +399,7 @@ function IncidentsOverTime({
           <h3 className="font-heading text-navy text-base">Incidents over time</h3>
           <p className="text-xs text-brand-muted">Reports submitted and inspector return visits</p>
         </div>
-        <div className="flex gap-1">
+        <div className="flex gap-1 print:hidden">
           {(['week', 'month', 'year'] as Tab[]).map((t) => (
             <button
               key={t}
@@ -400,6 +415,7 @@ function IncidentsOverTime({
             </button>
           ))}
         </div>
+        <p className="hidden print:block text-xs text-brand-muted">Period: {tab}</p>
       </div>
 
       <div className="flex items-center gap-4 mb-2 text-xs text-brand-muted">
@@ -436,6 +452,16 @@ function IncidentsOverTime({
           />
         </LineChart>
       </ResponsiveContainer>
+      <table className="hidden print:table w-full text-xs mt-3">
+        <thead><tr><th className="text-left">Period</th><th className="text-right">Rodent reports</th><th className="text-right">Mosquito reports</th><th className="text-right">Inspector visits</th></tr></thead>
+        <tbody>
+          {data.map((row, i) => (
+            <tr key={`${row.label}-${i}`}>
+              <td>{row.label}</td><td className="text-right">{row.rodent}</td><td className="text-right">{row.mosq}</td><td className="text-right">{row.visits}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
@@ -567,16 +593,20 @@ function ParishActivityMap({
   }
 
   return (
-    <div className="card p-5">
+    <div className="card p-5 report-map">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-border pb-3 mb-4">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 print:hidden">
           <LayerBtn current={activeLayer} value="both" onClick={setActiveLayer} label="All activity" color="var(--color-action-primary)" />
           <LayerBtn current={activeLayer} value="rat" onClick={setActiveLayer} label="Rodents only" color="#8B4513" />
           <LayerBtn current={activeLayer} value="mosq" onClick={setActiveLayer} label="Mosquitoes only" color="#1976D2" />
         </div>
+        <p className="hidden print:block text-xs text-brand-muted">
+          Layer: {activeLayer === 'both' ? 'All activity' : activeLayer === 'rat' ? 'Rodents only' : 'Mosquitoes only'}
+        </p>
         <div className="text-right">
           <h3 className="font-heading text-navy text-base">Parish activity map</h3>
-          <p className="text-xs text-brand-muted">Open cases by parish — hover for detail</p>
+          <p className="text-xs text-brand-muted print:hidden">Open cases by parish — hover for detail</p>
+          <p className="hidden print:block text-xs text-brand-muted">Open cases and visits by parish</p>
         </div>
       </div>
 
@@ -680,6 +710,17 @@ function ParishActivityMap({
           })}
         </div>
       </div>
+      <table className="hidden print:table w-full text-xs mt-4">
+        <thead><tr><th className="text-left">Parish</th><th className="text-right">Open rodent</th><th className="text-right">Open mosquito</th><th className="text-right">Visits (30 days)</th><th className="text-right">Priority</th></tr></thead>
+        <tbody>
+          {sortedParishes.map((parish) => (
+            <tr key={parish}>
+              <td>{parish}</td><td className="text-right">{stats[parish].rat}</td><td className="text-right">{stats[parish].mosq}</td>
+              <td className="text-right">{stats[parish].visits30}</td><td className="text-right">{priorityLabel(parish).label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }
@@ -849,6 +890,16 @@ function ReturnVisitFrequency({
               )}
             </BarChart>
           </ResponsiveContainer>
+          <table className="hidden print:table w-full text-xs mt-3">
+            <thead><tr><th className="text-left">Parish</th><th className="text-right">Rodent average</th><th className="text-right">Mosquito average</th></tr></thead>
+            <tbody>
+              {data.map((row) => (
+                <tr key={row.parish}>
+                  <td>{row.parish}</td><td className="text-right">{row.rat}</td><td className="text-right">{row.mosq}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </>
       )}
     </div>

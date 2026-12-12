@@ -25,6 +25,7 @@ const SECTIONS: { heading: string; items: NavItem[] }[] = [
     heading: 'INSIGHTS',
     items: [
       { to: '/analytics', label: 'Analytics', icon: '◉' },
+      { to: '/reports', label: 'Reporting', icon: '▤' },
       { to: '/inspectors', label: 'Inspectors', icon: '◑' }
     ]
   },

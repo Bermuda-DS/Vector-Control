@@ -64,6 +64,16 @@ export default function TrendChart({ cases }: TrendChartProps) {
           </LineChart>
         </ResponsiveContainer>
       </div>
+      <table className="hidden print:table w-full text-xs mt-3">
+        <thead><tr><th className="text-left">Month</th><th className="text-right">Rodent</th><th className="text-right">Mosquito</th></tr></thead>
+        <tbody>
+          {data.map((row) => (
+            <tr key={row.month}>
+              <td>{row.month}</td><td className="text-right">{row.rodent}</td><td className="text-right">{row.mosquito}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

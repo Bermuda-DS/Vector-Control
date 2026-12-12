@@ -43,7 +43,7 @@ bermuda-vector-control/
 ├── src/
 │   ├── components/   # layout, dashboard, map, cases, report, track, analytics, inspectors
 │   ├── pages/        # Dashboard, LiveMap, CaseManagement, PublicReport, TrackCase,
-│   │                 # Analytics, Inspectors, Prevention
+│   │                 # Analytics, Reports, Inspectors, Prevention
 │   ├── hooks/        # useCases, useRealtime, useAuth (+ useMediaQuery)
 │   ├── lib/          # supabase client + helpers, sendgrid stub
 │   ├── types/        # shared TS types & constants (parishes, property types)
@@ -150,7 +150,14 @@ These routes do **not** show the internal sidebar/topbar:
 - `/map`         — Leaflet realtime pest map with filters
 - `/cases`       — searchable case table + detail modal (status, notes, assign)
 - `/analytics`   — trends, hotspots, response times, inventory, CSV export
+- `/reports`     — printable case and analytics reports
 - `/inspectors`  — workload + weekly schedule
+
+In **Reporting**, choose all cases, rodent cases, mosquito cases, or analytics,
+then select **Print / Save as PDF**. Case details are grouped by parish and
+ordered by submission date, newest first. The analytics report includes the
+dashboard and case details from the CSV export. Reports contain personal
+information and should be handled securely.
 
 ---
 

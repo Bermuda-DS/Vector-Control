@@ -9,6 +9,7 @@ import CaseManagement from './pages/CaseManagement'
 import PublicReport from './pages/PublicReport'
 import TrackCase from './pages/TrackCase'
 import Analytics from './pages/Analytics'
+import Reports from './pages/Reports'
 import Inspectors from './pages/Inspectors'
 import Prevention from './pages/Prevention'
 import Login from './pages/Login'
@@ -20,7 +21,9 @@ export default function App() {
   const location = useLocation()
   const isMobile = useMediaQuery('(max-width: 768px)')
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const isPublic = PUBLIC_ROUTES.some((p) => location.pathname.startsWith(p))
+  const isPublic = PUBLIC_ROUTES.some(
+    (p) => location.pathname === p || location.pathname.startsWith(`${p}/`)
+  )
 
   useEffect(() => {
     setMobileMenuOpen(false)
@@ -54,7 +57,7 @@ export default function App() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen flex bg-brand-bg">
+      <div className={`min-h-screen flex bg-brand-bg ${location.pathname === '/reports' ? 'reporting-shell' : ''}`}>
         {!isMobile && <Sidebar />}
 
         {isMobile && (
@@ -91,6 +94,7 @@ export default function App() {
               <Route path="/map" element={<LiveMap />} />
               <Route path="/cases" element={<CaseManagement />} />
               <Route path="/analytics" element={<Analytics />} />
+              <Route path="/reports" element={<Reports />} />
               <Route path="/inspectors" element={<Inspectors />} />
               <Route path="*" element={<Navigate to="/dashboard" replace />} />
             </Routes>
