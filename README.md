@@ -92,6 +92,8 @@ Then run [002_fix_rls_app_metadata_role.sql](supabase/migrations/002_fix_rls_app
 and [003_trap_installations.sql](supabase/migrations/003_trap_installations.sql), in order.
 The third migration adds dated trap installation records and maintains case totals;
 existing totals are preserved, but cannot be reconstructed as historical entries.
+Run [004_rebate_installations.sql](supabase/migrations/004_rebate_installations.sql)
+afterward to record rebates separately without increasing installed totals.
 
 ### 4. Local dev
 

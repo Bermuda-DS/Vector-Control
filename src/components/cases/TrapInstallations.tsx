@@ -9,6 +9,13 @@ interface Props {
   onUpdated: (caseItem: Case) => void
 }
 
+const INSTALL_TYPES = [
+  { value: 'bait_box', label: 'Bait box', singular: 'bait box', plural: 'bait boxes' },
+  { value: 'ovitrap', label: 'Ovitrap', singular: 'ovitrap', plural: 'ovitraps' },
+  { value: 'rebate_box', label: 'Rebate box', singular: 'rebate box', plural: 'rebate boxes' },
+  { value: 'rebate_ovitrap', label: 'Rebate ovitraps', singular: 'rebate ovitrap', plural: 'rebate ovitraps' }
+] as const
+
 export default function TrapInstallations({ caseItem, onUpdated }: Props) {
   const [installations, setInstallations] = useState<TrapInstallation[]>([])
   const [loading, setLoading] = useState(true)
@@ -18,6 +25,7 @@ export default function TrapInstallations({ caseItem, onUpdated }: Props) {
   const [location, setLocation] = useState('')
   const [quantity, setQuantity] = useState('')
   const [saving, setSaving] = useState(false)
+  const isRebate = trapType === 'rebate_box' || trapType === 'rebate_ovitrap'
 
   useEffect(() => {
     let active = true
@@ -107,7 +115,7 @@ export default function TrapInstallations({ caseItem, onUpdated }: Props) {
 
   return (
     <section>
-      <h4 className="label">Trap installations</h4>
+      <h4 className="label">Trap installations and rebates</h4>
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div className="card p-3">
           <p className="text-xs text-brand-muted">Bait boxes installed</p>
@@ -122,18 +130,26 @@ export default function TrapInstallations({ caseItem, onUpdated }: Props) {
       <form onSubmit={addInstallation} className="space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <label className="text-sm">
-            <span className="label">Trap type</span>
-            <select className="input" value={trapType} onChange={(e) => setTrapType(e.target.value === 'ovitrap' ? 'ovitrap' : 'bait_box')}>
-              <option value="bait_box">Bait box</option>
-              <option value="ovitrap">Ovitrap</option>
+            <span className="label">Install type</span>
+            <select
+              className="input"
+              value={trapType}
+              onChange={(e) => {
+                const selected = INSTALL_TYPES.find((type) => type.value === e.target.value)
+                if (selected) setTrapType(selected.value)
+              }}
+            >
+              {INSTALL_TYPES.map((type) => (
+                <option key={type.value} value={type.value}>{type.label}</option>
+              ))}
             </select>
           </label>
           <label className="text-sm">
-            <span className="label">Installation date</span>
+            <span className="label">{isRebate ? 'Rebate date' : 'Installation date'}</span>
             <input className="input" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
           </label>
           <label className="text-sm">
-            <span className="label">Number installed</span>
+            <span className="label">{isRebate ? 'Number rebated' : 'Number installed'}</span>
             <input className="input" type="number" min="1" max="2147483647" step="1" required value={quantity} onChange={(e) => setQuantity(e.target.value)} />
           </label>
           <label className="text-sm">
@@ -142,12 +158,12 @@ export default function TrapInstallations({ caseItem, onUpdated }: Props) {
           </label>
         </div>
         <button type="submit" className="btn-primary text-xs" disabled={saving || loading || !!loadError}>
-          {saving ? 'Saving…' : 'Record installation'}
+          {saving ? 'Saving…' : isRebate ? 'Record rebate' : 'Record installation'}
         </button>
       </form>
 
       <div className="mt-4">
-        <p className="label">Installation history</p>
+        <p className="label">Installation and rebate history</p>
         {loading ? (
           <p className="text-sm text-brand-muted">Loading installations…</p>
         ) : loadError ? (
@@ -164,9 +180,10 @@ export default function TrapInstallations({ caseItem, onUpdated }: Props) {
                   {format(parseISO(installation.installation_date), 'd MMM yyyy')}
                 </p>
                 <p>
-                  {installation.quantity} {installation.trap_type === 'bait_box'
-                    ? `bait box${installation.quantity === 1 ? '' : 'es'}`
-                    : `ovitrap${installation.quantity === 1 ? '' : 's'}`} — {installation.location}
+                  {installation.quantity}{' '}
+                  {INSTALL_TYPES.find((type) => type.value === installation.trap_type)?.[
+                    installation.quantity === 1 ? 'singular' : 'plural'
+                  ] ?? installation.trap_type} — {installation.location}
                 </p>
               </li>
             ))}

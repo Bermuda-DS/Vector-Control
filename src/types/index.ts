@@ -64,7 +64,7 @@ export interface CaseUpdate {
 export interface TrapInstallation {
   id: string
   case_id: string
-  trap_type: 'bait_box' | 'ovitrap'
+  trap_type: 'bait_box' | 'ovitrap' | 'rebate_box' | 'rebate_ovitrap'
   installation_date: string
   location: string
   quantity: number
