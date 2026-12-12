@@ -1,6 +1,7 @@
 import type { Handler } from '@netlify/functions'
 import { createClient } from '@supabase/supabase-js'
 import sgMail from '@sendgrid/mail'
+import { formatCaseLabel } from '../../src/lib/formatCaseLabel'
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,
@@ -106,7 +107,7 @@ export const handler: Handler = async (event) => {
             <p>Your case <strong>${c.case_ref}</strong> has been updated.</p>
             <table style="width:100%;font-size:14px;margin:12px 0">
               <tr><td style="color:#5A7068;padding:4px 0">New status</td>
-                  <td><strong style="text-transform:capitalize">${body.new_status}</strong></td></tr>
+                  <td><strong>${escapeHtml(formatCaseLabel(body.new_status))}</strong></td></tr>
               <tr><td style="color:#5A7068;padding:4px 0">Inspector</td>
                   <td><strong>${escapeHtml(inspectorName)}</strong></td></tr>
             </table>

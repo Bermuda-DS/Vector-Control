@@ -51,8 +51,8 @@ export default function ParishChart({ cases }: ParishChartProps) {
                 fontSize: 12
               }}
             />
-            <Bar dataKey="rodent" fill="#8B4513" radius={[4, 4, 0, 0]} />
-            <Bar dataKey="mosquito" fill="#1976D2" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="rodent" name="Rodent" fill="#8B4513" radius={[4, 4, 0, 0]} />
+            <Bar dataKey="mosquito" name="Mosquito" fill="#1976D2" radius={[4, 4, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

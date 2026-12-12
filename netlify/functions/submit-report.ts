@@ -1,6 +1,7 @@
 import type { Handler } from '@netlify/functions'
 import { createClient } from '@supabase/supabase-js'
 import sgMail from '@sendgrid/mail'
+import { formatCaseLabel } from '../../src/lib/formatCaseLabel'
 
 const supabase = createClient(
   process.env.SUPABASE_URL!,
@@ -106,13 +107,13 @@ export const handler: Handler = async (event) => {
     await sgMail.send({
       from: { email: FROM, name: 'Platform Alerts' },
       to: INTERNAL_ALERT_TO,
-      subject: `[NEW CASE] ${caseRef} — ${body.pest_type} — ${body.parish}`,
+      subject: `[NEW CASE] ${caseRef} — ${formatCaseLabel(body.pest_type)} — ${body.parish}`,
       html: `
         <p>New case submitted via the platform.</p>
         <p>
           <strong>Ref:</strong> ${caseRef}<br/>
-          <strong>Type:</strong> ${body.pest_type}<br/>
-          <strong>Severity:</strong> ${body.severity}<br/>
+          <strong>Type:</strong> ${escapeHtml(formatCaseLabel(body.pest_type))}<br/>
+          <strong>Severity:</strong> ${escapeHtml(formatCaseLabel(body.severity))}<br/>
           <strong>Address:</strong> ${escapeHtml(body.address)}, ${escapeHtml(body.parish)}<br/>
           <strong>Name:</strong> ${escapeHtml(body.first_name)} ${escapeHtml(body.last_name)}<br/>
           <strong>Phone:</strong> ${escapeHtml(body.phone)}<br/>
@@ -163,11 +164,11 @@ function confirmationHtml(body: ReportBody, caseRef: string, appUrl: string): st
         </div>
         <table style="width:100%;font-size:14px">
           <tr><td style="color:#5A7068;padding:4px 0">Pest Type</td>
-              <td><strong>${escapeHtml(body.pest_type)}</strong></td></tr>
+              <td><strong>${escapeHtml(formatCaseLabel(body.pest_type))}</strong></td></tr>
           <tr><td style="color:#5A7068;padding:4px 0">Address</td>
               <td><strong>${escapeHtml(body.address)}</strong></td></tr>
           <tr><td style="color:#5A7068;padding:4px 0">Severity</td>
-              <td><strong>${escapeHtml(body.severity)}</strong></td></tr>
+              <td><strong>${escapeHtml(formatCaseLabel(body.severity))}</strong></td></tr>
         </table>
         <div style="margin-top:20px">
           <h3 style="color:#0D2B3E">What happens next:</h3>

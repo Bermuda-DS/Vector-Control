@@ -153,11 +153,12 @@ These routes do **not** show the internal sidebar/topbar:
 - `/reports`     — printable case and analytics reports
 - `/inspectors`  — workload + weekly schedule
 
-In **Reporting**, choose all cases, rodent cases, mosquito cases, or analytics,
-then select **Print / Save as PDF**. Case details are grouped by parish and
-ordered by submission date, newest first. The analytics report includes the
-dashboard and case details from the CSV export. Reports contain personal
-information and should be handled securely.
+In **Reporting**, choose all cases, rodent cases, mosquito cases, or analytics.
+Filter by parish and pest type, then select **Print / Save as PDF**. Case details
+are grouped by parish and ordered by submission date, newest first. Analytics
+case metrics and visits follow the filters; inventory remains island-wide. The
+analytics report includes the dashboard and case details from the CSV export.
+Reports contain personal information and should be handled securely.
 
 ---
 

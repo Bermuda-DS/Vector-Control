@@ -1,4 +1,5 @@
 import { formatDistanceToNow } from 'date-fns'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 import type { Case, CaseStatus } from '../../types'
 
 interface CaseListProps {
@@ -45,10 +46,10 @@ export default function CaseList({ cases, onOpen }: CaseListProps) {
                     {c.case_ref}
                   </span>
                   <span className={`badge ${statusBadgeClass[c.status]}`}>
-                    {c.status}
+                    {formatCaseLabel(c.status)}
                   </span>
                   <span className="text-xs text-brand-muted capitalize">
-                    {c.pest_type}
+                    {formatCaseLabel(c.pest_type)}
                   </span>
                 </div>
                 <p className="text-sm text-brand-text truncate mt-0.5">

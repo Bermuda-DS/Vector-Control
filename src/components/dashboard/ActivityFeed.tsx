@@ -1,5 +1,6 @@
 import { formatDistanceToNow } from 'date-fns'
 import { useRealtimeFeed } from '../../hooks/useRealtime'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 
 export default function ActivityFeed() {
   const events = useRealtimeFeed(10)
@@ -36,13 +37,13 @@ export default function ActivityFeed() {
                   <p className="text-sm text-brand-text">
                     {e.type === 'insert' ? (
                       <>
-                        New <strong className="capitalize">{e.case.pest_type}</strong>{' '}
+                        New <strong>{formatCaseLabel(e.case.pest_type)}</strong>{' '}
                         report — {e.case.case_ref}
                       </>
                     ) : (
                       <>
                         Updated <strong>{e.case.case_ref}</strong> →{' '}
-                        <span className="capitalize">{e.case.status}</span>
+                        <span>{formatCaseLabel(e.case.status)}</span>
                       </>
                     )}
                   </p>

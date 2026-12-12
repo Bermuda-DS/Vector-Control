@@ -50,6 +50,7 @@ export default function TrendChart({ cases }: TrendChartProps) {
             <Line
               type="monotone"
               dataKey="rodent"
+              name="Rodent"
               stroke="#8B4513"
               strokeWidth={2}
               dot={{ r: 3 }}
@@ -57,6 +58,7 @@ export default function TrendChart({ cases }: TrendChartProps) {
             <Line
               type="monotone"
               dataKey="mosquito"
+              name="Mosquito"
               stroke="#1976D2"
               strokeWidth={2}
               dot={{ r: 3 }}

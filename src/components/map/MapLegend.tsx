@@ -1,7 +1,7 @@
 export default function MapLegend() {
   const items = [
-    { color: '#8B4513', label: 'Rodent (active)' },
-    { color: '#1976D2', label: 'Mosquito (active)' },
+    { color: '#8B4513', label: 'Rodent (Active)' },
+    { color: '#1976D2', label: 'Mosquito (Active)' },
     { color: '#C0392B', label: 'High severity' },
     { color: '#9E9E9E', label: 'Closed case' }
   ]

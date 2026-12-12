@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { format } from 'date-fns'
 import toast from 'react-hot-toast'
 import { supabase, updateCaseStatus } from '../../lib/supabase'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 import type { Case, CaseStatus, CaseUpdate, Inspector } from '../../types'
 import TrapInstallations from './TrapInstallations'
 
@@ -65,7 +66,7 @@ export default function CaseModal({
         return
       }
       if (data) onUpdated(data as Case)
-      toast.success(`Status updated → ${status}`)
+      toast.success(`Status updated → ${formatCaseLabel(status)}`)
       setNote('')
     } finally {
       setSavingStatus(null)
@@ -155,11 +156,11 @@ export default function CaseModal({
           )}
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm">
-            <Field label="Pest" value={caseItem.pest_type} capitalize />
-            <Field label="Severity" value={caseItem.severity} capitalize />
+            <Field label="Pest" value={formatCaseLabel(caseItem.pest_type)} />
+            <Field label="Severity" value={formatCaseLabel(caseItem.severity)} />
             <Field
               label="Status"
-              value={<span className={`badge badge-${caseItem.status}`}>{caseItem.status}</span>}
+              value={<span className={`badge badge-${caseItem.status}`}>{formatCaseLabel(caseItem.status)}</span>}
             />
             <Field label="Parish" value={caseItem.parish} />
             <Field label="Property" value={caseItem.property_type ?? '—'} />
@@ -219,7 +220,7 @@ export default function CaseModal({
                   disabled={savingStatus === s}
                   onClick={() => changeStatus(s)}
                 >
-                  {savingStatus === s ? 'Saving…' : s}
+                  {savingStatus === s ? 'Saving…' : formatCaseLabel(s)}
                 </button>
               ))}
             </div>
@@ -260,7 +261,7 @@ export default function CaseModal({
                     </div>
                     {u.status_to && (
                       <p className="text-xs">
-                        Status → <strong>{u.status_to}</strong>
+                        Status → <strong>{formatCaseLabel(u.status_to)}</strong>
                       </p>
                     )}
                     {u.notes && <p className="text-sm">{u.notes}</p>}
@@ -277,17 +278,15 @@ export default function CaseModal({
 
 function Field({
   label,
-  value,
-  capitalize
+  value
 }: {
   label: string
   value: React.ReactNode
-  capitalize?: boolean
 }) {
   return (
     <div>
       <p className="text-[11px] uppercase tracking-wider text-brand-muted">{label}</p>
-      <p className={`text-sm ${capitalize ? 'capitalize' : ''}`}>{value}</p>
+      <p className="text-sm">{value}</p>
     </div>
   )
 }

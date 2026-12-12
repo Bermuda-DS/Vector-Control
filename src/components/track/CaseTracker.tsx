@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 import type { Case, CaseStatus, CaseUpdate } from '../../types'
 
 interface CaseTrackerProps {
@@ -39,7 +40,7 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
             </p>
             <h2 className="font-heading text-navy text-2xl">{caseItem.case_ref}</h2>
           </div>
-          <span className={`badge badge-${caseItem.status}`}>{caseItem.status}</span>
+          <span className={`badge badge-${caseItem.status}`}>{formatCaseLabel(caseItem.status)}</span>
         </div>
 
         <div className="mt-6">
@@ -81,7 +82,7 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Stat
           label="Pest Type"
-          value={<span className="capitalize">{caseItem.pest_type}</span>}
+          value={formatCaseLabel(caseItem.pest_type)}
         />
         <Stat label="Bait Boxes" value={caseItem.bait_boxes_installed} />
         <Stat label="Ovitraps" value={caseItem.ovitraps_installed} />
@@ -128,7 +129,7 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
                   </p>
                   {u.status_to && (
                     <p className="text-sm">
-                      Status updated to <strong>{u.status_to}</strong>
+                      Status updated to <strong>{formatCaseLabel(u.status_to)}</strong>
                     </p>
                   )}
                   {u.notes && <p className="text-sm">{u.notes}</p>}

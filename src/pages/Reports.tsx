@@ -2,7 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { format, subDays } from 'date-fns'
 import { AnalyticsDashboard } from './Analytics'
 import { getInventory, supabase } from '../lib/supabase'
-import type { Case, CaseUpdate, InventoryItem, PestType } from '../types'
+import { formatCaseLabel } from '../lib/formatCaseLabel'
+import { PARISHES } from '../types'
+import type { Case, CaseUpdate, InventoryItem, Parish, PestType } from '../types'
 
 type ReportType = 'all' | PestType | 'analytics'
 
@@ -75,6 +77,8 @@ async function loadReportData(includeAnalytics: boolean): Promise<ReportData> {
 
 export default function Reports() {
   const [reportType, setReportType] = useState<ReportType>('all')
+  const [parish, setParish] = useState<Parish | 'all'>('all')
+  const [pest, setPest] = useState<PestType | 'all'>('all')
   const [data, setData] = useState<ReportData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -96,14 +100,19 @@ export default function Reports() {
   const cases = useMemo(() => {
     if (!data) return []
     return data.cases
-      .filter((c) => reportType === 'all' || reportType === 'analytics' || c.pest_type === reportType)
+      .filter((c) => (parish === 'all' || c.parish === parish) && (pest === 'all' || c.pest_type === pest))
       .slice()
       .sort((a, b) =>
         a.parish.localeCompare(b.parish) ||
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime() ||
         a.case_ref.localeCompare(b.case_ref)
       )
-  }, [data, reportType])
+  }, [data, parish, pest])
+
+  const updates = useMemo(() => {
+    const caseIds = new Set(cases.map((c) => c.id))
+    return data?.updates.filter((update) => caseIds.has(update.case_id)) ?? []
+  }, [cases, data])
 
   return (
     <div className="space-y-5">
@@ -115,11 +124,43 @@ export default function Reports() {
               id="report-type"
               className="input"
               value={reportType}
-              onChange={(e) => setReportType(e.target.value as ReportType)}
+              onChange={(e) => {
+                const type = e.target.value as ReportType
+                setData(null)
+                setError(null)
+                setReportType(type)
+                if (type === 'rodent' || type === 'mosquito') setPest(type)
+              }}
             >
               {(Object.keys(REPORT_LABELS) as ReportType[]).map((type) => (
                 <option key={type} value={type}>{REPORT_LABELS[type]}</option>
               ))}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="report-parish-filter" className="label">Parish</label>
+            <select
+              id="report-parish-filter"
+              className="input"
+              value={parish}
+              onChange={(e) => setParish(e.target.value as Parish | 'all')}
+            >
+              <option value="all">All parishes</option>
+              {PARISHES.map((p) => <option key={p} value={p}>{p}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="report-pest-filter" className="label">Pest type</label>
+            <select
+              id="report-pest-filter"
+              className="input"
+              value={pest}
+              disabled={reportType === 'rodent' || reportType === 'mosquito'}
+              onChange={(e) => setPest(e.target.value as PestType | 'all')}
+            >
+              <option value="all">All pest types</option>
+              <option value="rodent">Rodent</option>
+              <option value="mosquito">Mosquito</option>
             </select>
           </div>
           <button type="button" className="btn-primary" disabled={!data || !!error} onClick={() => window.print()}>
@@ -147,15 +188,21 @@ export default function Reports() {
             <p className="text-sm mt-1">
               Prepared {format(data.generatedAt, 'd MMM yyyy, HH:mm')} · {cases.length} {cases.length === 1 ? 'case' : 'cases'}
             </p>
+            <p className="text-sm mt-1">
+              Parish: {parish === 'all' ? 'All parishes' : parish} · Pest type: {pest === 'all' ? 'All pest types' : formatCaseLabel(pest)}
+            </p>
             <p className="text-xs mt-1">Confidential · Contains personal information</p>
           </header>
 
           {reportType === 'analytics' && (
             <section className="report-analytics">
-              <AnalyticsDashboard cases={data.cases} updates={data.updates} inventory={data.inventory} />
+              <p className="text-sm text-brand-muted mb-4">
+                Case metrics reflect the selected filters. Inventory is island-wide and is not filtered.
+              </p>
+              <AnalyticsDashboard cases={cases} updates={updates} inventory={data.inventory} />
               <h2 className="font-heading text-xl mt-8 mb-4">Case details</h2>
               <p className="text-sm text-brand-muted mb-4">
-                All cases, including the fields in the CSV export, grouped by parish and ordered by submission date.
+                Matching cases, including the fields in the CSV export, grouped by parish and ordered by submission date.
               </p>
             </section>
           )}
@@ -184,9 +231,9 @@ function CaseReport({ cases }: { cases: Case[] }) {
           ? Math.round((new Date(c.closed_at).getTime() - new Date(c.created_at).getTime()) / 86_400_000 * 10) / 10
           : null
         const fields: [string, string | number][] = [
-          ['Pest type', c.pest_type],
-          ['Severity', c.severity],
-          ['Status', c.status],
+          ['Pest type', formatCaseLabel(c.pest_type)],
+          ['Severity', formatCaseLabel(c.severity)],
+          ['Status', formatCaseLabel(c.status)],
           ['Submitted', displayDate(c.created_at)],
           ['Address', c.address],
           ['Parish', c.parish],

@@ -1,4 +1,5 @@
 import { format } from 'date-fns'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 import type { Case, CaseStatus } from '../../types'
 
 interface CaseTableProps {
@@ -52,11 +53,11 @@ export default function CaseTable({ cases, onSelect }: CaseTableProps) {
                         background: c.pest_type === 'rodent' ? '#8B4513' : '#1976D2'
                       }}
                     />
-                    {c.pest_type}
+                    {formatCaseLabel(c.pest_type)}
                   </td>
-                  <td className="px-4 py-3 capitalize">{c.severity}</td>
+                  <td className="px-4 py-3 capitalize">{formatCaseLabel(c.severity)}</td>
                   <td className="px-4 py-3">
-                    <span className={`badge ${badgeClass[c.status]}`}>{c.status}</span>
+                    <span className={`badge ${badgeClass[c.status]}`}>{formatCaseLabel(c.status)}</span>
                   </td>
                   <td className="px-4 py-3 max-w-[220px] truncate">{c.address}</td>
                   <td className="px-4 py-3">{c.parish}</td>

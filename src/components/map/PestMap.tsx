@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { CircleMarker, MapContainer, Popup, TileLayer } from 'react-leaflet'
 import { Link } from 'react-router-dom'
+import { formatCaseLabel } from '../../lib/formatCaseLabel'
 import type { Case, Parish, Severity } from '../../types'
 
 export interface PestMapFilters {
@@ -103,9 +104,9 @@ export default function PestMap({ cases, filters }: PestMapProps) {
                   {c.case_ref}
                 </p>
                 <p style={{ margin: '4px 0', fontSize: 12 }}>
-                  <span className={`badge badge-${c.status}`}>{c.status}</span>{' '}
-                  <span style={{ textTransform: 'capitalize' }}>
-                    {c.pest_type} · {c.severity}
+                  <span className={`badge badge-${c.status}`}>{formatCaseLabel(c.status)}</span>{' '}
+                  <span>
+                    {formatCaseLabel(c.pest_type)} · {formatCaseLabel(c.severity)}
                   </span>
                 </p>
                 <p style={{ margin: '4px 0', fontSize: 12 }}>{c.address}</p>

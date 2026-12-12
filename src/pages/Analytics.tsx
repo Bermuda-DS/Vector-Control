@@ -25,6 +25,7 @@ import DistrictTable from '../components/analytics/DistrictTable'
 import InventoryPanel from '../components/analytics/InventoryPanel'
 import { useCases } from '../hooks/useCases'
 import { getInventory, supabase } from '../lib/supabase'
+import { formatCaseLabel } from '../lib/formatCaseLabel'
 import type { Case, CaseStatus, CaseUpdate, InventoryItem, PestType } from '../types'
 import { PARISHES } from '../types'
 
@@ -213,7 +214,7 @@ function AnalyticsHeader({ cases }: { cases: Case[] }) {
           ? Math.round(((new Date(c.closed_at).getTime() - new Date(c.created_at).getTime()) / 86_400_000) * 10) / 10
           : ''
         rows.push([
-          c.case_ref, c.pest_type, c.severity, c.status, c.parish,
+          c.case_ref, formatCaseLabel(c.pest_type), formatCaseLabel(c.severity), formatCaseLabel(c.status), c.parish,
           c.address, c.first_name, c.last_name, c.phone,
           c.inspector?.full_name ?? '',
           c.bait_boxes_installed ?? 0,
