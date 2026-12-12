@@ -96,7 +96,7 @@ export default function PestMap({ cases, filters }: PestMapProps) {
                   style={{
                     margin: 0,
                     fontWeight: 700,
-                    color: '#007B6E',
+                    color: 'var(--link)',
                     fontFamily: 'Syne, sans-serif'
                   }}
                 >
@@ -118,7 +118,7 @@ export default function PestMap({ cases, filters }: PestMapProps) {
                     display: 'inline-block',
                     marginTop: 6,
                     fontSize: 12,
-                    color: '#007B6E',
+                    color: 'var(--link)',
                     fontWeight: 600
                   }}
                 >

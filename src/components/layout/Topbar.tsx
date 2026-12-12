@@ -72,7 +72,7 @@ export default function Topbar({ isMobile, onMenuToggle, isMenuOpen }: TopbarPro
             </div>
             <div
               className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm"
-              style={{ background: '#007B6E' }}
+              style={{ background: 'var(--color-action-primary)' }}
             >
               {(user.email ?? '?').slice(0, 1).toUpperCase()}
             </div>

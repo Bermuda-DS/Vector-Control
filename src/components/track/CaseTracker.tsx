@@ -52,15 +52,15 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
                     <div
                       className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold"
                       style={{
-                        background: done ? '#007B6E' : '#E5ECEA',
-                        color: done ? 'white' : '#5A7068'
+                        background: done ? 'var(--color-action-primary)' : 'var(--color-surface-hover)',
+                        color: done ? 'white' : 'var(--color-ink-secondary)'
                       }}
                     >
                       {i + 1}
                     </div>
                     <p
                       className="text-[11px] mt-1 text-center"
-                      style={{ color: done ? '#0D2B3E' : '#5A7068' }}
+                      style={{ color: done ? 'var(--color-ink-primary)' : 'var(--color-ink-secondary)' }}
                     >
                       {s.label}
                     </p>
@@ -68,7 +68,7 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
                   {i < STEPS.length - 1 && (
                     <div
                       className="flex-1 h-0.5"
-                      style={{ background: i < currentIdx ? '#007B6E' : '#E5ECEA' }}
+                      style={{ background: i < currentIdx ? 'var(--color-action-primary)' : 'var(--color-surface-hover)' }}
                     />
                   )}
                 </div>
@@ -94,7 +94,7 @@ export default function CaseTracker({ caseItem }: CaseTrackerProps) {
           <div className="mt-4 flex items-center gap-3">
             <div
               className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm"
-              style={{ background: '#007B6E' }}
+              style={{ background: 'var(--color-action-primary)' }}
             >
               {caseItem.inspector.initials}
             </div>

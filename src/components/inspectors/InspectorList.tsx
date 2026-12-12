@@ -25,7 +25,7 @@ export default function InspectorList({ inspectors, cases }: InspectorListProps)
               <li key={i.id} className="px-5 py-3 flex items-center gap-3">
                 <div
                   className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm"
-                  style={{ background: '#007B6E' }}
+                  style={{ background: 'var(--color-action-primary)' }}
                 >
                   {i.initials}
                 </div>

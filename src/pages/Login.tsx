@@ -35,14 +35,21 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center bg-brand-bg px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-6">
-          <p className="text-teal text-xs tracking-[2px]">GOVERNMENT OF BERMUDA</p>
+          <div className="bg-brand-chrome rounded-card px-6 py-5 mb-5 flex justify-center">
+            <img
+              src="/design-system/assets/images/gov-logo.png"
+              alt="Government of Bermuda"
+              className="w-64 max-w-full h-auto"
+            />
+          </div>
           <h1 className="font-heading text-navy text-2xl mt-1">Vector Control</h1>
           <p className="text-brand-muted text-sm">Internal operations sign-in</p>
         </div>
         <form onSubmit={onSubmit} className="card p-6 space-y-4">
           <div>
-            <label className="label">Email</label>
+            <label htmlFor="login-email" className="label">Email</label>
             <input
+              id="login-email"
               type="email"
               required
               autoComplete="email"
@@ -53,8 +60,9 @@ export default function Login() {
             />
           </div>
           <div>
-            <label className="label">Password</label>
+            <label htmlFor="login-password" className="label">Password</label>
             <input
+              id="login-password"
               type="password"
               required
               autoComplete="current-password"
@@ -77,7 +85,7 @@ export default function Login() {
           </button>
           <p className="text-xs text-center text-brand-muted">
             Not an inspector?{' '}
-            <Link to="/report" className="text-teal underline">
+            <Link to="/report" className="text-brand-link underline">
               Report a pest
             </Link>
           </p>

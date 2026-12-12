@@ -25,15 +25,19 @@ export default function PublicReport() {
 
 export function PublicHeader() {
   return (
-    <header className="bg-navy text-white">
-      <div className="max-w-5xl mx-auto px-4 md:px-6 py-3 flex items-center justify-between">
-        <Link to="/report" className="font-heading text-sm">
-          Vector Control · Bermuda
+    <header className="bg-brand-chrome text-white">
+      <div className="max-w-5xl mx-auto px-4 md:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+        <Link to="/report" aria-label="Government of Bermuda Vector Control">
+          <img
+            src="/design-system/assets/images/gov-logo.png"
+            alt="Government of Bermuda"
+            className="w-48 h-auto"
+          />
         </Link>
-        <nav className="flex gap-4 text-xs">
-          <Link to="/report" className="hover:text-teal-light">Report</Link>
-          <Link to="/track" className="hover:text-teal-light">Track</Link>
-          <Link to="/prevention" className="hover:text-teal-light">Prevention</Link>
+        <nav aria-label="Public navigation" className="flex flex-wrap gap-4 text-sm font-semibold">
+          <Link to="/report" className="text-white hover:text-white/80">Report</Link>
+          <Link to="/track" className="text-white hover:text-white/80">Track</Link>
+          <Link to="/prevention" className="text-white hover:text-white/80">Prevention</Link>
         </nav>
       </div>
     </header>
@@ -42,7 +46,7 @@ export function PublicHeader() {
 
 export function PublicFooter() {
   return (
-    <footer className="border-t border-brand-border mt-8 py-6 text-center text-xs text-brand-muted">
+    <footer className="bg-brand-chrome mt-8 px-4 py-6 text-center text-xs text-white/80">
       <p>
         Environmental Health Unit · Department of Health · 6 Hermitage Road,
         Devonshire FL 01

@@ -392,8 +392,8 @@ function IncidentsOverTime({
               className="text-xs px-3 py-1 rounded-md transition-colors capitalize"
               style={
                 tab === t
-                  ? { background: '#007B6E', color: 'white' }
-                  : { background: 'transparent', color: '#5A7068' }
+                  ? { background: 'var(--color-action-primary)', color: 'white' }
+                  : { background: 'transparent', color: 'var(--color-ink-secondary)' }
               }
             >
               {t}
@@ -570,7 +570,7 @@ function ParishActivityMap({
     <div className="card p-5">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-brand-border pb-3 mb-4">
         <div className="flex flex-wrap items-center gap-2">
-          <LayerBtn current={activeLayer} value="both" onClick={setActiveLayer} label="All activity" color="#007B6E" />
+          <LayerBtn current={activeLayer} value="both" onClick={setActiveLayer} label="All activity" color="var(--color-action-primary)" />
           <LayerBtn current={activeLayer} value="rat" onClick={setActiveLayer} label="Rodents only" color="#8B4513" />
           <LayerBtn current={activeLayer} value="mosq" onClick={setActiveLayer} label="Mosquitoes only" color="#1976D2" />
         </div>
@@ -583,7 +583,7 @@ function ParishActivityMap({
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
         {/* Map — 60% width */}
         <div className="lg:col-span-3 relative">
-          <svg viewBox="0 0 600 320" width="100%" style={{ background: '#F2F5F4', borderRadius: 8 }}>
+          <svg viewBox="0 0 600 320" width="100%" style={{ background: 'var(--color-canvas)', borderRadius: 8 }}>
             {PARISH_SHAPES.map((p) => (
               <g key={p.name}>
                 <path
@@ -705,7 +705,7 @@ function LayerBtn({
       style={
         active
           ? { background: color, color: 'white' }
-          : { background: 'transparent', color: '#5A7068', border: '1px solid #D0DDD8' }
+          : { background: 'transparent', color: 'var(--color-ink-secondary)', border: '1px solid var(--color-border)' }
       }
     >
       {label}

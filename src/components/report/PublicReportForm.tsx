@@ -120,7 +120,7 @@ export default function PublicReportForm() {
         <h2 className="font-heading text-navy text-2xl mt-2">Thank you</h2>
         <div
           className="my-6 p-5 rounded-card border-l-4"
-          style={{ borderColor: '#007B6E', background: '#F2F5F4' }}
+          style={{ borderColor: 'var(--color-action-primary)', background: 'var(--color-canvas)' }}
         >
           <p className="text-xs text-brand-muted">Your case reference</p>
           <p className="font-heading text-3xl text-teal mt-1">{result.caseRef}</p>
@@ -301,7 +301,7 @@ function Section({
       <div className="flex items-start gap-3 mb-4">
         <span
           className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-          style={{ background: '#007B6E' }}
+          style={{ background: 'var(--color-action-primary)' }}
         >
           {step}
         </span>
@@ -339,7 +339,7 @@ function YesNo({
             className="btn-ghost"
             style={
               value === opt.v
-                ? { borderColor: '#007B6E', color: '#007B6E', background: '#E6F4F2' }
+                ? { borderColor: 'var(--color-action-primary)', color: 'var(--color-action-primary)', background: 'var(--color-surface-highlight)' }
                 : undefined
             }
           >

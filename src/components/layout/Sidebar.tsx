@@ -43,17 +43,16 @@ export default function Sidebar({ className = '', onNavigate, id }: SidebarProps
     <aside
       id={id}
       className={`text-white flex-shrink-0 flex flex-col ${className}`}
-      style={{ width: 220, background: '#0D2B3E', minHeight: '100vh' }}
+      style={{ width: 220, background: '#0A0A0A', minHeight: '100vh' }}
     >
       <div className="px-5 py-5 border-b border-white/10">
-        <p
-          className="text-[10px] tracking-[0.2em] font-semibold"
-          style={{ color: '#00A896' }}
-        >
-          GOVERNMENT OF BERMUDA
-        </p>
+        <img
+          src="/design-system/assets/images/gov-logo.png"
+          alt="Government of Bermuda"
+          className="w-full h-auto"
+        />
         <h1
-          className="font-heading mt-1 leading-tight"
+          className="font-heading mt-4 leading-tight"
           style={{ color: '#fff', fontSize: 16 }}
         >
           Vector Control
@@ -69,7 +68,7 @@ export default function Sidebar({ className = '', onNavigate, id }: SidebarProps
           <div key={section.heading} className="mb-5">
             <p
               className="px-5 mb-2 text-[10px] uppercase tracking-[0.2em] font-semibold"
-              style={{ color: 'rgba(255,255,255,0.3)' }}
+              style={{ color: 'rgba(255,255,255,0.7)' }}
             >
               {section.heading}
             </p>
@@ -83,7 +82,7 @@ export default function Sidebar({ className = '', onNavigate, id }: SidebarProps
                       `flex items-center gap-3 px-5 py-2.5 text-sm font-medium transition ${
                         isActive
                           ? 'bg-teal text-white'
-                          : 'text-white/65 hover:bg-white/5 hover:text-white'
+                          : 'text-white/75 hover:bg-white/5 hover:text-white'
                       }`
                     }
                   >
@@ -97,7 +96,7 @@ export default function Sidebar({ className = '', onNavigate, id }: SidebarProps
         ))}
       </nav>
 
-      <div className="px-5 py-4 border-t border-white/10 text-[11px] text-white/50">
+      <div className="px-5 py-4 border-t border-white/10 text-[11px] text-white/70">
         <p>6 Hermitage Road</p>
         <p>Devonshire FL 01</p>
         <p className="mt-2">(441) 246-7745</p>

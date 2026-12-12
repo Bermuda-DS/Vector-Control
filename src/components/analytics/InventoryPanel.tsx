@@ -33,7 +33,7 @@ export default function InventoryPanel({ items }: InventoryPanelProps) {
                 <div className="mt-1 h-2 bg-brand-bg rounded-full overflow-hidden">
                   <div
                     className="h-full"
-                    style={{ width: `${pct}%`, background: '#007B6E' }}
+                    style={{ width: `${pct}%`, background: 'var(--color-action-primary)' }}
                   />
                 </div>
                 {it.unit_cost && (

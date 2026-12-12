@@ -27,6 +27,15 @@ operations console, live map, and analytics.
 
 ---
 
+## Styling
+
+The shared GOV.BM stylesheet, Inter fonts, logo, and their licenses are in
+`public/design-system/`, from the GOV.BM styling handoff. Existing Tailwind
+components use matching GOV.BM colours and controls; pest and status colours
+remain distinct.
+
+---
+
 ## Project Layout
 
 ```
