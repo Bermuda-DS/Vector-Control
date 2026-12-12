@@ -3,6 +3,7 @@ import { format } from 'date-fns'
 import toast from 'react-hot-toast'
 import { supabase, updateCaseStatus } from '../../lib/supabase'
 import type { Case, CaseStatus, CaseUpdate, Inspector } from '../../types'
+import TrapInstallations from './TrapInstallations'
 
 interface CaseModalProps {
   caseItem: Case
@@ -183,20 +184,7 @@ export default function CaseModal({
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-4">
-            <div className="card p-3">
-              <p className="text-xs text-brand-muted">Bait boxes installed</p>
-              <p className="font-heading text-navy text-xl">
-                {caseItem.bait_boxes_installed}
-              </p>
-            </div>
-            <div className="card p-3">
-              <p className="text-xs text-brand-muted">Ovitraps installed</p>
-              <p className="font-heading text-navy text-xl">
-                {caseItem.ovitraps_installed}
-              </p>
-            </div>
-          </div>
+          <TrapInstallations key={caseItem.id} caseItem={caseItem} onUpdated={onUpdated} />
 
           <div>
             <p className="label">Inspector</p>

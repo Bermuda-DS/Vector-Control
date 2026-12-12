@@ -11,9 +11,11 @@ const TITLES: Record<string, string> = {
 
 interface TopbarProps {
   isMobile: boolean
+  onMenuToggle?: () => void
+  isMenuOpen?: boolean
 }
 
-export default function Topbar({ isMobile }: TopbarProps) {
+export default function Topbar({ isMobile, onMenuToggle, isMenuOpen }: TopbarProps) {
   const { user, role, signOut } = useAuth()
   const location = useLocation()
   const title = TITLES[location.pathname] ?? 'Vector Control'
@@ -25,9 +27,21 @@ export default function Topbar({ isMobile }: TopbarProps) {
     >
       <div className="flex items-center gap-3 min-w-0">
         {isMobile && (
-          <Link to="/dashboard" className="font-heading text-navy text-sm">
-            VC
-          </Link>
+          <button
+            type="button"
+            onClick={onMenuToggle}
+            className="w-9 h-9 rounded-lg border border-brand-border bg-white inline-flex items-center justify-center"
+            aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span className="sr-only">Menu</span>
+            <span className="relative block w-4 h-3.5" aria-hidden="true">
+              <span className="absolute left-0 top-0 block h-0.5 w-4 bg-navy rounded" />
+              <span className="absolute left-0 top-1.5 block h-0.5 w-4 bg-navy rounded" />
+              <span className="absolute left-0 top-3 block h-0.5 w-4 bg-navy rounded" />
+            </span>
+          </button>
         )}
         <div className="min-w-0">
           <h2 className="font-heading text-navy text-base md:text-lg truncate">

@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
 import Sidebar from './components/layout/Sidebar'
 import Topbar from './components/layout/Topbar'
 import RequireAuth from './components/auth/RequireAuth'
@@ -18,7 +19,25 @@ const PUBLIC_ROUTES = ['/report', '/track', '/prevention', '/login']
 export default function App() {
   const location = useLocation()
   const isMobile = useMediaQuery('(max-width: 768px)')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const isPublic = PUBLIC_ROUTES.some((p) => location.pathname.startsWith(p))
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!isMobile) {
+      setMobileMenuOpen(false)
+      return
+    }
+
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [isMobile, mobileMenuOpen])
 
   if (isPublic) {
     return (
@@ -37,8 +56,34 @@ export default function App() {
     <RequireAuth>
       <div className="min-h-screen flex bg-brand-bg">
         {!isMobile && <Sidebar />}
+
+        {isMobile && (
+          <>
+            <div
+              className={`fixed inset-0 bg-navy/40 transition-opacity duration-200 z-40 ${
+                mobileMenuOpen
+                  ? 'opacity-100 pointer-events-auto'
+                  : 'opacity-0 pointer-events-none'
+              }`}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <Sidebar
+              id="mobile-navigation"
+              onNavigate={() => setMobileMenuOpen(false)}
+              className={`fixed left-0 top-0 z-50 transition-transform duration-200 ease-out ${
+                mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+              }`}
+            />
+          </>
+        )}
+
         <div className="flex-1 flex flex-col min-w-0">
-          <Topbar isMobile={isMobile} />
+          <Topbar
+            isMobile={isMobile}
+            onMenuToggle={() => setMobileMenuOpen((v) => !v)}
+            isMenuOpen={mobileMenuOpen}
+          />
           <main className="flex-1 overflow-x-hidden p-4 md:p-6">
             <Routes>
               <Route path="/" element={<Navigate to="/dashboard" replace />} />

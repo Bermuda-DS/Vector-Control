@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import AuthLoading from '../components/auth/AuthLoading'
 
 export default function Login() {
   const { user, loading, signIn } = useAuth()
@@ -11,7 +12,7 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  if (loading) return null
+  if (loading) return <AuthLoading />
   if (user) {
     const dest = location.state?.from ?? '/dashboard'
     return <Navigate to={dest} replace />

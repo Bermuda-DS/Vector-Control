@@ -2,6 +2,7 @@ import { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import type { UserRole } from '../../types'
+import AuthLoading from './AuthLoading'
 
 interface Props {
   children: ReactNode
@@ -12,13 +13,7 @@ export default function RequireAuth({ children, allow = ['admin', 'inspector'] }
   const { user, role, loading } = useAuth()
   const location = useLocation()
 
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center text-brand-muted text-sm">
-        Loading…
-      </div>
-    )
-  }
+  if (loading) return <AuthLoading />
 
   if (!user) {
     return <Navigate to="/login" replace state={{ from: location.pathname }} />

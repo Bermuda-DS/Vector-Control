@@ -1,5 +1,11 @@
 import { NavLink } from 'react-router-dom'
 
+interface SidebarProps {
+  className?: string
+  onNavigate?: () => void
+  id?: string
+}
+
 interface NavItem {
   to: string
   label: string
@@ -32,10 +38,11 @@ const SECTIONS: { heading: string; items: NavItem[] }[] = [
   }
 ]
 
-export default function Sidebar() {
+export default function Sidebar({ className = '', onNavigate, id }: SidebarProps) {
   return (
     <aside
-      className="text-white flex-shrink-0 flex flex-col"
+      id={id}
+      className={`text-white flex-shrink-0 flex flex-col ${className}`}
       style={{ width: 220, background: '#0D2B3E', minHeight: '100vh' }}
     >
       <div className="px-5 py-5 border-b border-white/10">
@@ -71,6 +78,7 @@ export default function Sidebar() {
                 <li key={it.to}>
                   <NavLink
                     to={it.to}
+                    onClick={onNavigate}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-5 py-2.5 text-sm font-medium transition ${
                         isActive

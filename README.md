@@ -88,6 +88,10 @@ netlify env:set VITE_SUPABASE_URL <url> `
 In the Supabase SQL editor, run [supabase/migrations/001_initial_schema.sql](supabase/migrations/001_initial_schema.sql).
 It creates all tables, indexes, RLS policies, grants (required for the
 2026-10-30 Data API rules), and enables Realtime on `cases`.
+Then run [002_fix_rls_app_metadata_role.sql](supabase/migrations/002_fix_rls_app_metadata_role.sql)
+and [003_trap_installations.sql](supabase/migrations/003_trap_installations.sql), in order.
+The third migration adds dated trap installation records and maintains case totals;
+existing totals are preserved, but cannot be reconstructed as historical entries.
 
 ### 4. Local dev
 
