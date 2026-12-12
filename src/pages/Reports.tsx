@@ -4,7 +4,7 @@ import { AnalyticsDashboard } from './Analytics'
 import { getInventory, supabase } from '../lib/supabase'
 import { formatCaseLabel } from '../lib/formatCaseLabel'
 import { PARISHES } from '../types'
-import type { Case, CaseUpdate, InventoryItem, Parish, PestType } from '../types'
+import type { Case, CaseStatus, CaseUpdate, InventoryItem, Parish, PestType } from '../types'
 
 type ReportType = 'all' | PestType | 'analytics'
 
@@ -78,7 +78,7 @@ async function loadReportData(includeAnalytics: boolean): Promise<ReportData> {
 export default function Reports() {
   const [reportType, setReportType] = useState<ReportType>('all')
   const [parish, setParish] = useState<Parish | 'all'>('all')
-  const [pest, setPest] = useState<PestType | 'all'>('all')
+  const [status, setStatus] = useState<CaseStatus | 'all'>('all')
   const [data, setData] = useState<ReportData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [attempt, setAttempt] = useState(0)
@@ -100,14 +100,18 @@ export default function Reports() {
   const cases = useMemo(() => {
     if (!data) return []
     return data.cases
-      .filter((c) => (parish === 'all' || c.parish === parish) && (pest === 'all' || c.pest_type === pest))
+      .filter((c) =>
+        (parish === 'all' || c.parish === parish) &&
+        (status === 'all' || c.status === status) &&
+        (reportType === 'all' || reportType === 'analytics' || c.pest_type === reportType)
+      )
       .slice()
       .sort((a, b) =>
         a.parish.localeCompare(b.parish) ||
         new Date(b.created_at).getTime() - new Date(a.created_at).getTime() ||
         a.case_ref.localeCompare(b.case_ref)
       )
-  }, [data, parish, pest])
+  }, [data, parish, reportType, status])
 
   const updates = useMemo(() => {
     const caseIds = new Set(cases.map((c) => c.id))
@@ -129,7 +133,6 @@ export default function Reports() {
                 setData(null)
                 setError(null)
                 setReportType(type)
-                if (type === 'rodent' || type === 'mosquito') setPest(type)
               }}
             >
               {(Object.keys(REPORT_LABELS) as ReportType[]).map((type) => (
@@ -150,17 +153,18 @@ export default function Reports() {
             </select>
           </div>
           <div>
-            <label htmlFor="report-pest-filter" className="label">Pest type</label>
+            <label htmlFor="report-status-filter" className="label">Status</label>
             <select
-              id="report-pest-filter"
+              id="report-status-filter"
               className="input"
-              value={pest}
-              disabled={reportType === 'rodent' || reportType === 'mosquito'}
-              onChange={(e) => setPest(e.target.value as PestType | 'all')}
+              value={status}
+              onChange={(e) => setStatus(e.target.value as CaseStatus | 'all')}
             >
-              <option value="all">All pest types</option>
-              <option value="rodent">Rodent</option>
-              <option value="mosquito">Mosquito</option>
+              <option value="all">All statuses</option>
+              <option value="open">Open</option>
+              <option value="active">Active</option>
+              <option value="urgent">Urgent</option>
+              <option value="closed">Closed</option>
             </select>
           </div>
           <button type="button" className="btn-primary" disabled={!data || !!error} onClick={() => window.print()}>
@@ -189,7 +193,7 @@ export default function Reports() {
               Prepared {format(data.generatedAt, 'd MMM yyyy, HH:mm')} · {cases.length} {cases.length === 1 ? 'case' : 'cases'}
             </p>
             <p className="text-sm mt-1">
-              Parish: {parish === 'all' ? 'All parishes' : parish} · Pest type: {pest === 'all' ? 'All pest types' : formatCaseLabel(pest)}
+              Parish: {parish === 'all' ? 'All parishes' : parish} · Status: {status === 'all' ? 'All statuses' : formatCaseLabel(status)}
             </p>
             <p className="text-xs mt-1">Confidential · Contains personal information</p>
           </header>
