@@ -5,19 +5,19 @@ export default function PublicReport() {
   return (
     <div className="min-h-screen bg-brand-bg">
       <PublicHeader />
-      <div className="px-4 md:px-8 py-8">
-        <div className="max-w-2xl mx-auto mb-6 text-center">
+      <main className="px-4 md:px-8 py-6">
+        <div className="max-w-6xl mx-auto mb-5">
           <p className="text-xs uppercase tracking-[0.2em] text-teal font-semibold">
-            Government of Bermuda
+            Department of Health · Environmental Health Unit
           </p>
           <h1 className="font-heading text-navy text-3xl mt-1">Report a Pest</h1>
           <p className="text-sm text-brand-muted mt-2">
-            Tell us what you've seen and where. An inspector will be in touch
-            within 48 hours.
+            Tell us about the pest and where you have seen it. An inspector will
+            be in touch within 48 hours.
           </p>
         </div>
         <PublicReportForm />
-      </div>
+      </main>
       <PublicFooter />
     </div>
   )

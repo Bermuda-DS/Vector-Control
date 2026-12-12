@@ -93,6 +93,10 @@ h6 {
   outline-offset: 2px;
 }
 
+.report-form .selection-visual {
+  border: 1px solid var(--color-border-strong);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

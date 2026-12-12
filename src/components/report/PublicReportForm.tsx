@@ -151,93 +151,38 @@ export default function PublicReportForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="max-w-2xl mx-auto space-y-8 pb-12">
-      <Section
-        step={1}
-        title="What pest are you reporting?"
-        subtitle="Choose the type that best matches your problem."
-      >
-        <PestTypeSelector
-          value={form.pest_type}
-          onChange={(v) => set('pest_type', v)}
-        />
-      </Section>
+    <form onSubmit={onSubmit} className="report-form max-w-6xl mx-auto card overflow-hidden">
+      <div className="px-4 sm:px-6 py-3 bg-slate-50 border-b border-brand-border">
+        <p className="text-sm text-brand-muted">Fields marked * are required.</p>
+      </div>
 
-      <Section step={2} title="How severe is the issue?" subtitle="Your best judgement.">
-        <SeveritySelector value={form.severity} onChange={(v) => set('severity', v)} />
-      </Section>
-
-      <Section step={3} title="Your details" subtitle="So we can contact you.">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 md:divide-x divide-brand-border">
+        <section className="p-4 sm:p-6 space-y-4">
+          <h2 className="font-heading text-navy text-lg">Pest details</h2>
+          <fieldset>
+            <legend className="label">What pest are you reporting? *</legend>
+            <PestTypeSelector value={form.pest_type} onChange={(v) => set('pest_type', v)} />
+          </fieldset>
+          <fieldset aria-describedby="severity-help">
+            <legend className="label">How severe is the issue? *</legend>
+            <SeveritySelector value={form.severity} onChange={(v) => set('severity', v)} />
+            <p id="severity-help" className="text-xs text-brand-muted mt-2">
+              Low: occasional signs. Moderate: increasing activity. High: persistent infestation or health risk.
+            </p>
+          </fieldset>
           <div>
-            <label className="label">First name *</label>
-            <input className="input" value={form.first_name} onChange={(e) => set('first_name', e.target.value)} />
-          </div>
-          <div>
-            <label className="label">Last name *</label>
-            <input className="input" value={form.last_name} onChange={(e) => set('last_name', e.target.value)} />
-          </div>
-          <div>
-            <label className="label">Phone * (441) XXX-XXXX</label>
-            <input className="input" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
-          </div>
-          <div>
-            <label className="label">Email (optional)</label>
-            <input className="input" type="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
-          </div>
-        </div>
-      </Section>
-
-      <Section step={4} title="Property details" subtitle="Where should we visit?">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="sm:col-span-2">
-            <label className="label">Address *</label>
-            <input className="input" value={form.address} onChange={(e) => set('address', e.target.value)} />
-          </div>
-          <div>
-            <label className="label">Parish *</label>
-            <select className="input" value={form.parish} onChange={(e) => set('parish', e.target.value as Parish)}>
-              <option value="">Select parish…</option>
-              {PARISHES.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="label">Property type</label>
-            <select className="input" value={form.property_type} onChange={(e) => set('property_type', e.target.value)}>
-              <option value="">Select…</option>
-              {PROPERTY_TYPES.map((p) => (
-                <option key={p} value={p}>{p}</option>
-              ))}
-            </select>
-          </div>
-          <div className="sm:col-span-2">
-            <YesNo
-              label="Is this property rented?"
-              value={form.is_rental}
-              onChange={(v) => set('is_rental', v)}
+            <label htmlFor="report-description" className="label">Describe the problem *</label>
+            <textarea
+              id="report-description"
+              className="input min-h-[84px]"
+              placeholder="For example, droppings, burrows, standing water or mosquito activity."
+              value={form.description}
+              onChange={(e) => set('description', e.target.value)}
             />
-            {form.is_rental && (
-              <InfoBox>
-                Please discuss with your landlord before we visit. We may need their
-                permission to access certain areas of the property.
-              </InfoBox>
-            )}
           </div>
-        </div>
-      </Section>
-
-      <Section step={5} title="Describe the problem" subtitle="Detail helps your inspector arrive prepared.">
-        <textarea
-          className="input min-h-[120px]"
-          placeholder="Describe what you have seen — droppings, burrows, live rodents, standing water, mosquito activity. The more detail you provide, the better prepared your inspector will be."
-          value={form.description}
-          onChange={(e) => set('description', e.target.value)}
-        />
-        <div className="mt-4 space-y-4">
           <div>
             <YesNo
+              name="has_pets_children"
               label="Pets or young children on property?"
               value={form.has_pets_children}
               onChange={(v) => set('has_pets_children', v)}
@@ -251,14 +196,16 @@ export default function PublicReportForm() {
           </div>
           <div>
             <YesNo
+              name="previous_case"
               label="Have you reported this address before?"
               value={form.previous_case}
               onChange={(v) => set('previous_case', v)}
             />
             {form.previous_case && (
               <div className="mt-2">
-                <label className="label">Previous case reference (optional)</label>
+                <label htmlFor="previous-case-ref" className="label">Previous case reference (optional)</label>
                 <input
+                  id="previous-case-ref"
                   className="input"
                   placeholder="e.g. VC-0001"
                   value={form.previous_case_ref}
@@ -267,87 +214,116 @@ export default function PublicReportForm() {
               </div>
             )}
           </div>
-        </div>
-      </Section>
+        </section>
 
-      {error && (
-        <div className="card p-4 border-l-4 border-brand-red text-sm text-brand-text">
-          {error} — if the problem persists, call (441) 246-7745.
-        </div>
-      )}
+        <section className="p-4 sm:p-6 space-y-4 border-t md:border-t-0 border-brand-border">
+          <h2 className="font-heading text-navy text-lg">Contact and property details</h2>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label htmlFor="report-first-name" className="label">First name *</label>
+              <input id="report-first-name" className="input" autoComplete="given-name" value={form.first_name} onChange={(e) => set('first_name', e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="report-last-name" className="label">Last name *</label>
+              <input id="report-last-name" className="input" autoComplete="family-name" value={form.last_name} onChange={(e) => set('last_name', e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="report-phone" className="label">Phone *</label>
+              <input id="report-phone" className="input" type="tel" autoComplete="tel" placeholder="(441) XXX-XXXX" value={form.phone} onChange={(e) => set('phone', e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="report-email" className="label">Email (optional)</label>
+              <input id="report-email" className="input" type="email" autoComplete="email" value={form.email} onChange={(e) => set('email', e.target.value)} />
+            </div>
+            <div className="col-span-2">
+              <label htmlFor="report-address" className="label">Address *</label>
+              <input id="report-address" className="input" autoComplete="street-address" value={form.address} onChange={(e) => set('address', e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="report-parish" className="label">Parish *</label>
+              <select id="report-parish" className="input" value={form.parish} onChange={(e) => set('parish', e.target.value as Parish)}>
+                <option value="">Select parish…</option>
+                {PARISHES.map((p) => <option key={p} value={p}>{p}</option>)}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="report-property-type" className="label">Property type</label>
+              <select id="report-property-type" className="input" value={form.property_type} onChange={(e) => set('property_type', e.target.value)}>
+                <option value="">Select…</option>
+                {PROPERTY_TYPES.map((p) => <option key={p} value={p}>{p}</option>)}
+              </select>
+            </div>
+          </div>
+          <div>
+            <YesNo
+              name="is_rental"
+              label="Is this property rented?"
+              value={form.is_rental}
+              onChange={(v) => set('is_rental', v)}
+            />
+            {form.is_rental && (
+              <InfoBox>
+                Please discuss with your landlord before we visit. We may need their
+                permission to access certain areas of the property.
+              </InfoBox>
+            )}
+          </div>
+        </section>
+      </div>
 
-      <div className="flex justify-end">
-        <button className="btn-primary" disabled={submitting}>
-          {submitting ? 'Submitting…' : 'Submit Report'}
-        </button>
+      <div className="px-4 sm:px-6 py-4 border-t border-brand-border space-y-3">
+        {error && (
+          <div role="alert" className="p-3 border-l-4 border-brand-red bg-red-50 text-sm text-brand-text">
+            {error} — if the problem persists, call (441) 246-7745.
+          </div>
+        )}
+        <div className="flex justify-end">
+          <button type="submit" className="btn-primary" disabled={submitting}>
+            {submitting ? 'Submitting…' : 'Submit Report'}
+          </button>
+        </div>
       </div>
     </form>
   )
 }
 
-function Section({
-  step,
-  title,
-  subtitle,
-  children
-}: {
-  step: number
-  title: string
-  subtitle?: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className="card p-6">
-      <div className="flex items-start gap-3 mb-4">
-        <span
-          className="w-7 h-7 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
-          style={{ background: 'var(--color-action-primary)' }}
-        >
-          {step}
-        </span>
-        <div>
-          <h3 className="font-heading text-navy text-lg">{title}</h3>
-          {subtitle && <p className="text-xs text-brand-muted">{subtitle}</p>}
-        </div>
-      </div>
-      {children}
-    </section>
-  )
-}
-
 function YesNo({
+  name,
   label,
   value,
   onChange
 }: {
+  name: string
   label: string
   value: boolean
   onChange: (v: boolean) => void
 }) {
   return (
-    <div>
-      <label className="label">{label}</label>
-      <div className="flex gap-2">
+    <fieldset>
+      <legend className="label">{label}</legend>
+      <div className="flex gap-5">
         {[
           { v: true, t: 'Yes' },
           { v: false, t: 'No' }
         ].map((opt) => (
-          <button
-            type="button"
+          <label
             key={opt.t}
-            onClick={() => onChange(opt.v)}
-            className="btn-ghost"
-            style={
-              value === opt.v
-                ? { borderColor: 'var(--color-action-primary)', color: 'var(--color-action-primary)', background: 'var(--color-surface-highlight)' }
-                : undefined
-            }
+            className="selection-control radio"
           >
-            {opt.t}
-          </button>
+            <input
+              type="radio"
+              name={name}
+              value={String(opt.v)}
+              checked={value === opt.v}
+              onChange={() => onChange(opt.v)}
+              className="selection-input"
+            />
+            <span className="selection-visual" aria-hidden="true" />
+            <span className="selection-label">{opt.t}</span>
+          </label>
         ))}
       </div>
-    </div>
+    </fieldset>
   )
 }
 
